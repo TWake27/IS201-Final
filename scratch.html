@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple pickleball page about practice, play, and time value of money.">
+  <title>Pickleball | Tanner Wakefield</title>
+  <link rel="stylesheet" href="scratch.css">
+</head>
+<body>
+  <header class="page-header" id="top">
+    <div class="page-header-inner">
+      <p class="kicker">A game for every level</p>
+      <h1>Pickleball: Practice and Play</h1>
+      <p>What I enjoy about pickleball is that it is easy to start, but there is always something new to practice.</p>
+      <a class="jump-link" href="#practice">Jump to a simple practice routine ↓</a>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <div class="content-card intro-card">
+      <img class="court-image" src="assets/pickleball-court.svg" alt="Illustration of a pickleball court and a perforated pickleball">
+      <div>
+        <h2>Why I like the game</h2>
+        <p>Pickleball is social, active, and easy to play with people at different experience levels. At BYU, I serve as vice president of the pickleball club, helping coordinate weekly play for more than 50 members.</p>
+      </div>
+    </div>
+
+    <div class="content-card" id="practice">
+      <h2>A short practice routine</h2>
+      <ol>
+        <li>Warm up with a few easy rallies.
+          <ul>
+            <li>Keep the ball low over the net.</li>
+            <li>Focus on control instead of power.</li>
+          </ul>
+        </li>
+        <li>Practice serves to both sides of the court.</li>
+        <li>Finish with a short game and try one thing you practiced.</li>
+      </ol>
+    </div>
+
+    <div class="content-card">
+      <h2>Learn the basics</h2>
+      <p>This short rules video from USA Pickleball explains the two-bounce rule and non-volley zone.</p>
+      <div class="video-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/a_cvLGKxqOg" title="The Basics of Pickleball by USA Pickleball" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="source-link"><a href="https://www.youtube.com/watch?v=a_cvLGKxqOg">Open the video on YouTube</a></p>
+    </div>
+
+    <div class="content-card" id="time-value">
+      <h2>Time value of money</h2>
+      <p>Money can grow over time when it earns interest. The Tableau chart compares several starting amounts and annual rates. Use the calculator below to try your own numbers.</p>
+      <div class="tableau-embed" aria-label="Interactive time value of money chart">
+        <div class="tableauPlaceholder" id="viz1797553437000" style="position: relative">
+          <noscript>
+            <a href="#time-value"><img alt="Time value of money visualization" src="https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;36&#47;366QGWKDB&#47;1_rss.png" style="border: none"></a>
+          </noscript>
+          <object class="tableauViz" style="display: none">
+            <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+            <param name="embed_code_version" value="3">
+            <param name="path" value="shared&#47;366QGWKDB">
+            <param name="toolbar" value="yes">
+            <param name="static_image" value="https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;36&#47;366QGWKDB&#47;1.png">
+            <param name="animate_transition" value="yes">
+            <param name="display_static_image" value="yes">
+            <param name="display_spinner" value="yes">
+            <param name="display_overlay" value="yes">
+            <param name="display_count" value="yes">
+            <param name="language" value="en-US">
+            <param name="filter" value="publish=yes">
+          </object>
+        </div>
+        <script>
+          (function () {
+            const divElement = document.getElementById('viz1797553437000');
+            const vizElement = divElement.getElementsByTagName('object')[0];
+            vizElement.style.width = '100%';
+            vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px';
+            const scriptElement = document.createElement('script');
+            scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+            vizElement.parentNode.insertBefore(scriptElement, vizElement);
+          })();
+        </script>
+      </div>
+
+      <div class="calculator" aria-labelledby="calculator-heading">
+        <h3 id="calculator-heading">Try your own numbers</h3>
+        <p class="calculator-intro">Estimate future value with annual compounding. This assumes no extra deposits or withdrawals.</p>
+        <div class="calculator-grid">
+          <label for="principal">Starting amount ($)
+            <input id="principal" type="number" min="0" step="any" value="1000" inputmode="decimal">
+          </label>
+          <label for="annual-rate">Annual interest rate (%)
+            <input id="annual-rate" type="number" min="0" step="any" value="5" inputmode="decimal">
+          </label>
+          <label for="years">Years
+            <input id="years" type="number" min="0" step="1" value="10" inputmode="numeric">
+          </label>
+        </div>
+        <p class="calculator-result" id="future-value" aria-live="polite">Future value: $1,628.89</p>
+        <p class="calculator-formula">Formula: starting amount × (1 + annual rate)<sup>years</sup></p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h2>More from my site</h2>
+      <ul class="site-links">
+        <li><a href="index.html">Professional résumé</a></li>
+        <li><a href="game.html">Play the pickleball Snake game</a></li>
+      </ul>
+    </div>
+
+    <p class="back-top"><a href="#top">Back to top ↑</a></p>
+  </main>
+
+  <footer class="page-footer">Tanner Wakefield · Pickleball</footer>
+  <script>
+    const principalInput = document.getElementById('principal');
+    const rateInput = document.getElementById('annual-rate');
+    const yearsInput = document.getElementById('years');
+    const futureValueOutput = document.getElementById('future-value');
+
+    function updateFutureValue() {
+      const principal = Number(principalInput.value);
+      const annualRate = Number(rateInput.value) / 100;
+      const years = Number(yearsInput.value);
+      const valuesAreValid = principalInput.value !== '' && rateInput.value !== '' && yearsInput.value !== '' && principal >= 0 && annualRate >= 0 && years >= 0;
+
+      if (!valuesAreValid) {
+        futureValueOutput.textContent = 'Enter a non-negative amount, rate, and number of years.';
+        return;
+      }
+
+      const futureValue = principal * Math.pow(1 + annualRate, years);
+      futureValueOutput.textContent = `Future value: ${futureValue.toLocaleString('en-US', { style: 'currency', currency: 'USD' })}`;
+    }
+
+    [principalInput, rateInput, yearsInput].forEach(input => input.addEventListener('input', updateFutureValue));
+  </script>
+</body>
+</html>

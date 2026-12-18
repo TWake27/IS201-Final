@@ -1,0 +1,126 @@
+:root {
+  --navy: #18364a;
+  --ink: #263238;
+  --teal: #187b78;
+  --paper: #f7f8f6;
+  --line: #dce4e2;
+}
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+.site-nav {
+  background: var(--navy);
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus {
+  color: #bfe9df;
+}
+
+.resume-hero {
+  background: var(--navy);
+  color: #fff;
+}
+
+.eyebrow {
+  color: #bfe9df;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.hero-copy {
+  max-width: 42rem;
+  color: #e2ecec;
+}
+
+.section-title {
+  color: var(--navy);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 1.15rem;
+  padding-bottom: .55rem;
+  border-bottom: 2px solid var(--teal);
+}
+
+.resume-row,
+.resume-item-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.education-facts {
+  display: grid;
+  align-content: start;
+  gap: .4rem;
+  text-align: right;
+}
+
+.resume-item {
+  border-bottom: 1px solid var(--line);
+  padding: 1.1rem 0;
+}
+
+.resume-item:first-of-type {
+  padding-top: .2rem;
+}
+
+.resume-item:last-child {
+  border-bottom: 0;
+}
+
+.resume-item h3 {
+  color: var(--navy);
+}
+
+.resume-item ul {
+  margin: .7rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.resume-item li + li {
+  margin-top: .3rem;
+}
+
+.resume-date {
+  color: #50636b;
+  font-size: .9rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.site-footer {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  color: #50636b;
+}
+
+.site-footer a {
+  color: var(--teal);
+}
+
+@media (max-width: 575.98px) {
+  .resume-row,
+  .resume-item-heading {
+    display: block;
+  }
+
+  .education-facts {
+    margin-top: .8rem;
+    text-align: left;
+  }
+
+  .resume-date {
+    display: block;
+    margin-top: .15rem;
+    text-align: left;
+    white-space: normal;
+  }
+}

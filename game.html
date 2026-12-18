@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small Snake game with pickleballs to collect.">
+  <title>Pickleball Snake | Tanner Wakefield</title>
+  <style>
+    :root { color-scheme: light; --navy: #18364a; --green: #1c765a; --cream: #f5f3e9; --ink: #24332e; }
+    * { box-sizing: border-box; }
+    body { background: var(--cream); color: var(--ink); font-family: Arial, Helvetica, sans-serif; margin: 0; min-height: 100vh; }
+    header { background: var(--navy); color: white; padding: 1rem; }
+    header nav { align-items: center; display: flex; gap: 1rem; margin: 0 auto; max-width: 900px; }
+    header a { color: #e8f5ef; }
+    main { margin: 0 auto; max-width: 640px; padding: 2rem 1rem 3rem; text-align: center; }
+    h1 { color: var(--navy); margin-bottom: .35rem; }
+    .intro { margin-top: 0; }
+    .game-panel { background: white; border: 1px solid #d9e1d6; border-radius: 12px; box-shadow: 0 8px 24px #18364a12; padding: 1rem; }
+    .score-row { align-items: center; display: flex; justify-content: space-between; margin: 0 auto .7rem; max-width: 480px; }
+    .score { color: var(--navy); font-size: 1.1rem; font-weight: 700; }
+    button { background: var(--green); border: 0; border-radius: 6px; color: white; cursor: pointer; font: inherit; font-weight: 700; padding: .65rem .9rem; }
+    button:hover, button:focus-visible { background: #145b45; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #d7a719; outline-offset: 3px; }
+    canvas { background: #2b8b69; border: 5px solid #e8e3c8; border-radius: 8px; display: block; height: auto; margin: 0 auto; max-width: 100%; touch-action: none; width: 480px; }
+    .help { color: #52625b; font-size: .92rem; margin: .8rem 0 0; }
+    .controls { display: grid; gap: .4rem; grid-template-columns: repeat(3, 3rem); justify-content: center; margin-top: .9rem; }
+    .controls button { font-size: 1.2rem; padding: .45rem; }
+    .controls .up { grid-column: 2; }
+    .controls .left { grid-column: 1; grid-row: 2; }
+    .controls .down { grid-column: 2; grid-row: 2; }
+    .controls .right { grid-column: 3; grid-row: 2; }
+    .back-link { display: inline-block; margin-top: 1.5rem; }
+    @media (max-width: 520px) {
+      main { padding-top: 1.3rem; }
+      .game-panel { padding: .6rem; }
+      .score-row { padding: 0 .25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header><nav><a href="index.html">Résumé</a><span aria-hidden="true">·</span><a href="scratch.html">Pickleball page</a></nav></header>
+  <main>
+    <h1>Pickleball Snake</h1>
+    <p class="intro">Collect pickleballs. Avoid the walls and your tail.</p>
+    <section class="game-panel" aria-label="Pickleball Snake game">
+      <div class="score-row"><span class="score" id="score" aria-live="polite">Score: 0</span><button id="restart" type="button">Start / Restart</button></div>
+      <canvas id="board" width="480" height="480" aria-label="Snake game board"></canvas>
+      <p class="help" id="message">Press an arrow key or WASD to start.</p>
+      <div class="controls" aria-label="Touch direction controls">
+        <button class="up" data-direction="up" type="button" aria-label="Move up">↑</button>
+        <button class="left" data-direction="left" type="button" aria-label="Move left">←</button>
+        <button class="down" data-direction="down" type="button" aria-label="Move down">↓</button>
+        <button class="right" data-direction="right" type="button" aria-label="Move right">→</button>
+      </div>
+    </section>
+    <a class="back-link" href="scratch.html">Back to the pickleball page</a>
+  </main>
+  <script>
+    (() => {
+      const canvas = document.getElementById('board');
+      const ctx = canvas.getContext('2d');
+      const scoreText = document.getElementById('score');
+      const message = document.getElementById('message');
+      const restart = document.getElementById('restart');
+      const cells = 20;
+      const cellSize = canvas.width / cells;
+      let snake;
+      let direction;
+      let nextDirection;
+      let ball;
+      let score;
+      let timer = null;
+      let running = false;
+
+      function reset() {
+        snake = [{ x: 7, y: 10 }, { x: 6, y: 10 }, { x: 5, y: 10 }];
+        direction = { x: 1, y: 0 };
+        nextDirection = { ...direction };
+        score = 0;
+        running = false;
+        scoreText.textContent = 'Score: 0';
+        message.textContent = 'Press an arrow key or WASD to start.';
+        placeBall();
+        draw();
+        if (timer) clearInterval(timer);
+        timer = null;
+      }
+
+      function placeBall() {
+        do {
+          ball = { x: Math.floor(Math.random() * cells), y: Math.floor(Math.random() * cells) };
+        } while (snake.some(part => part.x === ball.x && part.y === ball.y));
+      }
+
+      function drawBall() {
+        const cx = ball.x * cellSize + cellSize / 2;
+        const cy = ball.y * cellSize + cellSize / 2;
+        const radius = cellSize * .46;
+        ctx.save();
+        ctx.shadowColor = 'rgba(15, 54, 37, .38)';
+        ctx.shadowBlur = 3;
+        ctx.shadowOffsetY = 1;
+        const ballFill = ctx.createRadialGradient(cx - radius * .42, cy - radius * .48, 1, cx, cy, radius);
+        ballFill.addColorStop(0, '#f5ff9a');
+        ballFill.addColorStop(.55, '#d9f13f');
+        ballFill.addColorStop(1, '#a9c91d');
+        ctx.fillStyle = ballFill;
+        ctx.strokeStyle = '#829d17';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+        const holes = [
+          [-.36,-.48], [-.08,-.55], [.22,-.48], [.46,-.29],
+          [-.54,-.16], [-.28,-.18], [0,-.22], [.30,-.13], [.55,.03],
+          [-.48,.17], [-.18,.12], [.14,.12], [.43,.26],
+          [-.30,.42], [0,.46], [.29,.40]
+        ];
+        ctx.fillStyle = '#59770e';
+        holes.forEach(([x, y]) => {
+          ctx.beginPath();
+          ctx.arc(cx + x * radius, cy + y * radius, Math.max(1, cellSize * .065), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(248,255,195,.5)';
+          ctx.lineWidth = .5;
+          ctx.stroke();
+        });
+        ctx.fillStyle = 'rgba(255,255,255,.55)';
+        ctx.beginPath();
+        ctx.ellipse(cx - radius * .35, cy - radius * .48, radius * .13, radius * .08, -.55, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function draw() {
+        ctx.fillStyle = '#2b8b69';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = 'rgba(255,255,255,.22)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(canvas.width / 2, 0); ctx.lineTo(canvas.width / 2, canvas.height);
+        ctx.moveTo(0, canvas.height / 2); ctx.lineTo(canvas.width, canvas.height / 2);
+        ctx.stroke();
+        drawBall();
+        snake.forEach((part, index) => {
+          ctx.fillStyle = index === 0 ? '#173f35' : '#e8d77b';
+          ctx.fillRect(part.x * cellSize + 2, part.y * cellSize + 2, cellSize - 4, cellSize - 4);
+        });
+      }
+
+      function endGame() {
+        running = false;
+        clearInterval(timer);
+        timer = null;
+        message.textContent = `Game over. Final score: ${score}. Press Start / Restart to play again.`;
+      }
+
+      function step() {
+        direction = nextDirection;
+        const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
+        if (head.x < 0 || head.y < 0 || head.x >= cells || head.y >= cells) return endGame();
+        const foundBall = head.x === ball.x && head.y === ball.y;
+        const bodyToCheck = foundBall ? snake : snake.slice(0, -1);
+        if (bodyToCheck.some(part => part.x === head.x && part.y === head.y)) return endGame();
+        snake.unshift(head);
+        if (foundBall) {
+          score++;
+          scoreText.textContent = `Score: ${score}`;
+          placeBall();
+        } else {
+          snake.pop();
+        }
+        draw();
+      }
+
+      function setDirection(name) {
+        const directions = {
+          up: { x: 0, y: -1 }, down: { x: 0, y: 1 },
+          left: { x: -1, y: 0 }, right: { x: 1, y: 0 }
+        };
+        const chosen = directions[name];
+        if (!chosen || (chosen.x === -direction.x && chosen.y === -direction.y)) return;
+        nextDirection = chosen;
+        if (!running) {
+          running = true;
+          message.textContent = 'Use arrow keys or WASD. Collect the pickleballs!';
+          timer = setInterval(step, 145);
+        }
+      }
+
+      document.addEventListener('keydown', event => {
+        const keys = { ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down', ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' };
+        const chosen = keys[event.key];
+        if (chosen) { event.preventDefault(); setDirection(chosen); }
+      });
+      document.querySelectorAll('[data-direction]').forEach(button => {
+        button.addEventListener('click', () => setDirection(button.dataset.direction));
+      });
+      restart.addEventListener('click', reset);
+      reset();
+    })();
+  </script>
+</body>
+</html>

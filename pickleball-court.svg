@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" role="img" aria-labelledby="title desc">
+  <title id="title">Pickleball court and ball</title>
+  <desc id="desc">A simple green pickleball court with a net and a white perforated ball.</desc>
+  <rect width="420" height="280" rx="18" fill="#eaf1e8"/>
+  <rect x="30" y="34" width="360" height="212" rx="8" fill="#1c765a"/>
+  <path d="M210 34v212M30 140h360M110 34v64M310 34v64M110 178v68M310 178v68" fill="none" stroke="#fff" stroke-width="4" opacity=".95"/>
+  <path d="M30 134h360" stroke="#e7d98e" stroke-width="4"/>
+  <rect x="30" y="127" width="360" height="14" fill="#f7f7ee" opacity=".9"/>
+  <defs>
+    <radialGradient id="ball" cx="31%" cy="25%" r="78%">
+      <stop offset="0" stop-color="#f5ff9a"/>
+      <stop offset=".56" stop-color="#d9f13f"/>
+      <stop offset="1" stop-color="#a9c91d"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#123f31" flood-opacity=".3"/>
+    </filter>
+    <clipPath id="ball-clip"><circle cx="311" cy="183" r="40"/></clipPath>
+  </defs>
+  <g filter="url(#shadow)">
+    <circle cx="311" cy="183" r="40" fill="url(#ball)" stroke="#829d17" stroke-width="2.5"/>
+    <g clip-path="url(#ball-clip)" fill="#59770e" stroke="#efffa0" stroke-opacity=".55" stroke-width="1">
+      <circle cx="297" cy="164" r="3.2"/><circle cx="308" cy="161" r="3.2"/><circle cx="320" cy="164" r="3.2"/><circle cx="329" cy="171" r="3.2"/>
+      <circle cx="289" cy="177" r="3.2"/><circle cx="300" cy="176" r="3.2"/><circle cx="311" cy="174" r="3.2"/><circle cx="323" cy="178" r="3.2"/><circle cx="333" cy="184" r="3.2"/>
+      <circle cx="292" cy="190" r="3.2"/><circle cx="304" cy="188" r="3.2"/><circle cx="316" cy="188" r="3.2"/><circle cx="328" cy="193" r="3.2"/>
+      <circle cx="299" cy="200" r="3.2"/><circle cx="311" cy="201" r="3.2"/><circle cx="323" cy="199" r="3.2"/>
+    </g>
+    <ellipse cx="298" cy="164" rx="5" ry="2.5" transform="rotate(-35 298 164)" fill="#fff" fill-opacity=".55"/>
+  </g>
+</svg>
